@@ -83,16 +83,13 @@ export function ProfileSection({ schoolId, activeRole, canEdit }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs wrap-anywhere">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <Building2 className="w-5 h-5 text-[#3B82F6]" />
             Institutional Profile
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Branding, official registration, and Ghana Post GPS physical verification details.
-          </p>
         </div>
 
         {canEdit && !isEditing && (
@@ -113,7 +110,7 @@ export function ProfileSection({ schoolId, activeRole, canEdit }) {
       )}
 
       {isEditing ? (
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Display Name</label>
@@ -241,7 +238,7 @@ export function ProfileSection({ schoolId, activeRole, canEdit }) {
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
+          <div className="flex flex-wrap justify-end gap-2 pt-4 border-t border-slate-100">
             <button
               type="button"
               onClick={() => setIsEditing(false)}
@@ -260,7 +257,7 @@ export function ProfileSection({ schoolId, activeRole, canEdit }) {
           </div>
         </form>
       ) : (
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6">
           <div className="flex items-center justify-between pb-6 border-b border-slate-100">
             <div>
               <h3 className="text-xl font-bold text-[#0F172A]">{profile?.display_name || 'School Name'}</h3>

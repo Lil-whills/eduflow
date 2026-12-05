@@ -101,22 +101,20 @@ export function StudentRegistrationModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8">
+    <div className="dialog-overlay bg-slate-900/50">
+      <div className="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-5" role="dialog" aria-labelledby="student-registration-title">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#3B82F6] flex items-center justify-center">
               <UserPlus className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#0F172A]">Register New Student</h2>
-              <p className="text-[11px] text-slate-500">
-                System will generate a unique institutional admission number automatically.
-              </p>
+              <h2 id="student-registration-title" className="text-lg font-bold text-navy">Register New Student</h2>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -164,7 +162,7 @@ export function StudentRegistrationModal({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleMergeWithExisting(cand.student_id)}
@@ -179,7 +177,7 @@ export function StudentRegistrationModal({
               ))}
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-amber-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200">
               <span className="text-[11px] text-amber-700 font-medium">
                 Not the same student? You may explicitly register them as a distinct identity:
               </span>
@@ -201,7 +199,7 @@ export function StudentRegistrationModal({
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">
               1. Student Details
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">First Name *</label>
                 <input
@@ -275,11 +273,11 @@ export function StudentRegistrationModal({
 
           {/* Section 2: Mandatory Primary Contact */}
           <div className="pt-2 border-t border-slate-100">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between">
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2 flex flex-wrap items-center justify-between gap-2">
               <span>2. Mandatory Primary Guardian / Emergency Contact</span>
               <span className="text-[10px] text-rose-500 font-bold lowercase">Required by policy</span>
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 mb-1">Guardian Full Name *</label>
                 <input

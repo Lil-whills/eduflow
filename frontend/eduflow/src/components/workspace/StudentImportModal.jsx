@@ -79,22 +79,20 @@ export function StudentImportModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8">
+    <div className="dialog-overlay bg-slate-900/50">
+      <div className="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-5" role="dialog" aria-labelledby="student-import-title">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#3B82F6] flex items-center justify-center">
               <UploadCloud className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#0F172A]">Bulk Student Import Wizard</h2>
-              <p className="text-[11px] text-slate-500">
-                Staged spreadsheet validation, duplicate triage, and atomic enrollment creation.
-              </p>
+              <h2 id="student-import-title" className="text-lg font-bold text-navy">Import students</h2>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -106,17 +104,17 @@ export function StudentImportModal({
         )}
 
         {/* Step Progression Pill Bar */}
-        <div className="flex items-center gap-2 text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className={`px-2.5 py-1 rounded-full ${step === 1 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
-            1. Upload File
+            1. Upload
           </span>
           <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
           <span className={`px-2.5 py-1 rounded-full ${step === 2 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
-            2. Validation Preview
+            2. Preview
           </span>
           <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
           <span className={`px-2.5 py-1 rounded-full ${step === 3 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
-            3. Import Completed
+            3. Complete
           </span>
         </div>
 
@@ -124,10 +122,7 @@ export function StudentImportModal({
         {step === 1 && (
           <form onSubmit={handlePreview} className="space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 p-3 bg-blue-50/60 rounded-xl border border-blue-100">
-              <div className="text-xs text-blue-900">
-                <span className="font-bold">Need the standard spreadsheet layout?</span>
-                <p className="text-[11px] text-blue-700 mt-0.5">Includes required guardian and class stream headings.</p>
-              </div>
+              <p className="text-xs text-blue-900">Use the CSV template for the required columns.</p>
               <a
                 href={getStudentImportTemplateUrl(schoolId)}
                 download="scholora_students_template.csv"
@@ -139,8 +134,9 @@ export function StudentImportModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Target Academic Year</label>
+              <label htmlFor="student-import-year" className="block text-xs font-bold text-slate-700 mb-1">Academic Year</label>
               <select
+                id="student-import-year"
                 value={selectedYearId}
                 onChange={(e) => setSelectedYearId(e.target.value)}
                 className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
@@ -157,26 +153,26 @@ export function StudentImportModal({
               <UploadCloud className="w-8 h-8 text-slate-400 mx-auto" />
               <div className="text-xs text-slate-600">
                 <label className="font-bold text-[#3B82F6] hover:underline cursor-pointer">
-                  <span>Click to choose file</span>
                   <input
                     type="file"
                     accept=".csv, text/csv"
                     onChange={handleFileChange}
-                    className="hidden"
+                    className="peer sr-only"
                   />
+                  <span className="rounded peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4">Choose a CSV file</span>
                 </label>
-                <span className="text-slate-500"> or drag and drop your CSV here</span>
               </div>
-              <p className="text-[11px] text-slate-400 font-mono">
+              <p className="text-xs wrap-anywhere text-slate-600 font-mono">
                 {file ? file.name : 'Supported format: .csv (UTF-8 encoded)'}
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Or Paste CSV Content Directly
+              <label htmlFor="student-import-csv" className="block text-xs font-bold text-slate-700 mb-1">
+                Or paste CSV content
               </label>
               <textarea
+                id="student-import-csv"
                 rows="4"
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
@@ -185,7 +181,7 @@ export function StudentImportModal({
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-100">
               <button
                 type="button"
                 onClick={onClose}
@@ -208,7 +204,7 @@ export function StudentImportModal({
         {/* STEP 2: Validation Preview */}
         {step === 2 && batchData && (
           <div className="space-y-4">
-            <div className="grid grid-cols-4 gap-3 text-center">
+            <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4 sm:gap-3">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="text-[10px] font-bold uppercase text-slate-500">Total Rows</span>
                 <p className="text-lg font-black text-slate-800">{batchData.total_rows}</p>
@@ -227,8 +223,8 @@ export function StudentImportModal({
               </div>
             </div>
 
-            <div className="overflow-x-auto max-h-72 border border-slate-200 rounded-xl">
-              <table className="w-full text-left text-xs">
+            <div className="table-scroll max-h-72" tabIndex={0} role="region" aria-label="Student import preview">
+              <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 sticky top-0">
                   <tr>
                     <th className="p-2.5">#</th>
@@ -278,7 +274,7 @@ export function StudentImportModal({
               </table>
             </div>
 
-            <div className="flex justify-between items-center pt-3 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setStep(1)}

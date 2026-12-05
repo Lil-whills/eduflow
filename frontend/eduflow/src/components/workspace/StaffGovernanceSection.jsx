@@ -136,16 +136,13 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
   const currentAdmin = staff.find(m => m.status === 'ACTIVE' && m.roles?.includes('ADMINISTRATOR'))
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <Users className="w-5 h-5 text-[#3B82F6]" />
             Staff Governance & Employment Security
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Faculty roster, centralized multi-role assignment (Class Teacher, Accountant), and remote dismissal session termination.
-          </p>
         </div>
 
         {isProprietor && (
@@ -189,9 +186,9 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
       {loading && staff.length === 0 ? (
         <div className="p-8 text-center text-slate-500 text-xs">Loading faculty roster...</div>
       ) : (
-        <div className="p-6">
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
+        <div className="p-4 sm:p-6">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Staff roster">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th className="p-3">Staff Member</th>
@@ -301,8 +298,8 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
 
       {/* Centralized Manage Roles Modal */}
       {manageRolesModalOpen && selectedMember && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-blue-100 text-[#3B82F6] flex items-center justify-center shrink-0">
                 <UserCheck className="w-5 h-5" />
@@ -379,7 +376,7 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => {
@@ -405,8 +402,8 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
 
       {/* Dismiss Staff Modal */}
       {dismissModalOpen && selectedMember && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
@@ -442,7 +439,7 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setDismissModalOpen(false)}
@@ -465,8 +462,8 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
 
       {/* Reassign Administrator Modal */}
       {reassignModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                 <Crown className="w-5 h-5" />
@@ -505,7 +502,7 @@ export function StaffGovernanceSection({ schoolId, activeRole, canEdit, isPropri
                 </p>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setReassignModalOpen(false)}

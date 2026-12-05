@@ -175,19 +175,16 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
   const eligibleSubjectTeachers = staff.filter(m => m.status === 'ACTIVE')
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-[#3B82F6]" />
             Teaching Assignments & Rostering
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Assign primary class teachers and subject specialist teachers per class group and academic year.
-          </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <select
             value={selectedYearId}
             onChange={(e) => setSelectedYearId(e.target.value)}
@@ -247,10 +244,10 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
         </button>
       </div>
 
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {subTab === 'CLASS_TEACHERS' ? (
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Class teachers">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th className="p-3">Class Group</th>
@@ -317,8 +314,8 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
             </table>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Subject teachers">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th className="p-3">Class Group</th>
@@ -385,8 +382,8 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
 
       {/* Assign Class Teacher Modal */}
       {assignClassTeacherOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Assign Class Teacher</h3>
             <form onSubmit={handleAssignClassTeacher} className="space-y-4">
               <div>
@@ -440,7 +437,7 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setAssignClassTeacherOpen(false)}
@@ -463,8 +460,8 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
 
       {/* Assign Subject Teacher Modal */}
       {assignSubjectTeacherOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Assign Subject Teacher</h3>
             <form onSubmit={handleAssignSubjectTeacher} className="space-y-4">
               <div>
@@ -521,7 +518,7 @@ export function TeachingAssignmentsSection({ schoolId, activeRole, canEdit }) {
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setAssignSubjectTeacherOpen(false)}

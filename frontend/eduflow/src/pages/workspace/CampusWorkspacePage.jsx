@@ -286,7 +286,7 @@ export function CampusWorkspacePage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2">
+      <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1.5 sm:flex sm:flex-wrap sm:p-2">
         {navTabs.map((tab) => {
           const Icon = tab.icon
           const isActive = activeTab === tab.id
@@ -296,7 +296,7 @@ export function CampusWorkspacePage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               aria-pressed={isActive}
-              className={`flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition-colors sm:gap-2 sm:px-3 ${
+              className={`flex min-h-9 min-w-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-xs leading-snug font-semibold transition-colors sm:gap-2 sm:px-3 ${
                 isActive
                   ? 'bg-blue-50 text-blue-800'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'

@@ -182,21 +182,18 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
       {/* Header */}
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <Users className="w-5 h-5 text-[#3B82F6]" />
             Student Management & Enrollment
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Institutional learner profiles, automatic admission numbering, guardian contacts, and stream aggregates.
-          </p>
         </div>
 
         {canEdit && (
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button
               onClick={() => setImportOpen(true)}
               className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
@@ -222,10 +219,10 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
       )}
 
       {/* Sub Tabs */}
-      <div className="flex border-b border-slate-200 bg-slate-50/50 px-6 pt-3 gap-6">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 border-b border-slate-200 bg-slate-50/50 px-4 pt-2 sm:gap-x-6 sm:px-6">
         <button
           onClick={() => setSubTab('DIRECTORY')}
-          className={`pb-3 text-xs font-bold border-b-2 transition-colors flex items-center gap-2 ${
+          className={`flex min-h-9 items-center gap-1.5 border-b-2 pb-1 text-left text-xs font-semibold transition-colors ${
             subTab === 'DIRECTORY'
               ? 'border-[#3B82F6] text-[#3B82F6]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -237,7 +234,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
 
         <button
           onClick={() => setSubTab('CLASS_SUMMARY')}
-          className={`pb-3 text-xs font-bold border-b-2 transition-colors flex items-center gap-2 ${
+          className={`flex min-h-9 items-center gap-1.5 border-b-2 pb-1 text-left text-xs font-semibold transition-colors ${
             subTab === 'CLASS_SUMMARY'
               ? 'border-[#3B82F6] text-[#3B82F6]'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -250,7 +247,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
         {canEdit && (
           <button
             onClick={() => setSubTab('DUPLICATES')}
-            className={`pb-3 text-xs font-bold border-b-2 transition-colors flex items-center gap-2 ${
+            className={`flex min-h-9 items-center gap-1.5 border-b-2 pb-1 text-left text-xs font-semibold transition-colors ${
               subTab === 'DUPLICATES'
                 ? 'border-[#3B82F6] text-[#3B82F6]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -264,13 +261,14 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
 
       {/* SUBTAB 1: DIRECTORY */}
       {subTab === 'DIRECTORY' && (
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-80">
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <form onSubmit={handleSearchSubmit} className="relative min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
+                aria-label="Search students"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name, admission #, index..."
@@ -278,14 +276,15 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
               />
             </form>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
               <select
+                aria-label="Class level"
                 value={selectedLevelId}
                 onChange={(e) => {
                   setSelectedLevelId(e.target.value)
                   setPage(1)
                 }}
-                className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
+                className="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
               >
                 <option value="">All Class Levels</option>
                 {levels.map((lvl) => (
@@ -296,12 +295,13 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
               </select>
 
               <select
+                aria-label="Class stream"
                 value={selectedGroupId}
                 onChange={(e) => {
                   setSelectedGroupId(e.target.value)
                   setPage(1)
                 }}
-                className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
+                className="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
               >
                 <option value="">All Streams</option>
                 {groups.map((g) => (
@@ -312,12 +312,13 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
               </select>
 
               <select
+                aria-label="Enrollment status"
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(e.target.value)
                   setPage(1)
                 }}
-                className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
+                className="w-full min-w-0 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg outline-none bg-white font-medium"
               >
                 <option value="">All Statuses</option>
                 <option value="ACTIVE">Active</option>
@@ -329,8 +330,8 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
           </div>
 
           {/* Student Table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Student directory">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th className="p-3">Admission No.</th>
@@ -423,11 +424,11 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between text-xs text-slate-500 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-600">
             <span>
               Showing {students.length} of {totalCount} students
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage(p => p - 1)}
@@ -450,7 +451,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
 
       {/* SUBTAB 2: CLASS SUMMARY & GES AGGREGATION */}
       {subTab === 'CLASS_SUMMARY' && (
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Ghana Education Service (GES) Class Totals</h3>
@@ -459,7 +460,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <label className="text-xs font-bold text-slate-600">Academic Year:</label>
               <select
                 value={selectedYearId}
@@ -479,7 +480,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
           </div>
 
           {/* Overall metric banner */}
-          <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">
                 <Users className="w-5 h-5" />
@@ -547,7 +548,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
 
       {/* SUBTAB 3: DUPLICATE TRIAGE */}
       {subTab === 'DUPLICATES' && (
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
             <h3 className="font-bold text-amber-950 flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 text-amber-600" />
@@ -573,7 +574,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
                   className="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2 border-b border-slate-100">
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                         Match Score: {rev.match_score}%
                       </span>
@@ -598,7 +599,7 @@ export function StudentsSection({ schoolId, activeRole, canEdit }) {
                     </div>
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-1">
+                  <div className="flex flex-wrap justify-end gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() => handleResolveDuplicate(rev.id, 'RESOLVED_KEPT_BOTH')}

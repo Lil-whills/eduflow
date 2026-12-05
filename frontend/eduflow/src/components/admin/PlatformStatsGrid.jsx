@@ -2,7 +2,7 @@ import React from 'react'
 
 export function PlatformStatsGrid({ stats }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Schools</span>
         <p className="text-2xl font-black text-[#0F172A] mt-2">{stats?.total_schools || 0}</p>

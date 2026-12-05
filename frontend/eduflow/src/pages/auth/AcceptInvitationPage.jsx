@@ -48,13 +48,13 @@ export function AcceptInvitationPage() {
 
   return (
     <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-slate-100">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-8">
-        <div className="flex justify-between items-center mb-6">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold text-[#0F172A]">Accept Staff Invitation</h2>
-            <p className="text-xs text-slate-500 mt-1">Activate your staff account and set your password.</p>
+            <h1 className="text-xl font-bold text-navy sm:text-2xl">Accept staff invitation</h1>
+            <p className="text-xs text-slate-500 mt-1">Use the token from your invitation email to activate your account.</p>
           </div>
-          <Link to="/" className="text-slate-400 hover:text-slate-600">
+          <Link to="/" aria-label="Back to home" className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700">
             <X className="w-5 h-5" />
           </Link>
         </div>
@@ -64,8 +64,9 @@ export function AcceptInvitationPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Invitation Token</label>
+            <label htmlFor="invite-token" className="block text-xs font-semibold text-slate-700 mb-1">Invitation Token</label>
             <input
+              id="invite-token"
               type="text"
               required
               value={token}
@@ -76,33 +77,35 @@ export function AcceptInvitationPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Establish Password</label>
+            <label htmlFor="invite-password" className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
             <input
+              id="invite-password"
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Min 8 characters"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
+            <label htmlFor="invite-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
             <input
+              id="invite-confirm-password"
               type="password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2"
+            className="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2"
           >
             {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Activate Account & Enter Campus</span>}
           </button>

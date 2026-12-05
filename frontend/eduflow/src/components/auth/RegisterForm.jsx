@@ -54,69 +54,74 @@ export function RegisterForm({ onSuccess }) {
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">First Name</label>
+          <label htmlFor="register-first-name" className="block text-xs font-semibold text-slate-700 mb-1">First Name</label>
           <input
+            id="register-first-name"
             type="text"
             required
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             placeholder="Kwame"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">Last Name</label>
+          <label htmlFor="register-last-name" className="block text-xs font-semibold text-slate-700 mb-1">Last Name</label>
           <input
+            id="register-last-name"
             type="text"
             required
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             placeholder="Mensah"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+        <label htmlFor="register-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
         <input
+          id="register-email"
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="kwame.mensah@gmail.com"
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+        <label htmlFor="register-password" className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
         <input
+          id="register-password"
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Min 8 characters"
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
+        <label htmlFor="register-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
         <input
+          id="register-confirm-password"
           type="password"
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           placeholder="••••••••"
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 px-4 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center space-x-2 mt-4"
+        className="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center space-x-2 mt-4"
       >
         {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Create Account</span>}
       </button>

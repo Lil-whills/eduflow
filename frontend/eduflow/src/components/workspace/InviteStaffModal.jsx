@@ -21,16 +21,16 @@ export function InviteStaffModal({ isOpen, onClose, onInvite, loading }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 animate-in fade-in zoom-in-95 duration-150">
-        <div className="flex justify-between items-center mb-4">
+    <div className="dialog-overlay bg-slate-950/60">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-6" role="dialog" aria-labelledby="invite-staff-title">
+        <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h3 className="font-extrabold text-base text-[#0F172A]">Invite Campus Staff Member</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Send a secure cryptographic onboarding invitation.</p>
+            <h3 id="invite-staff-title" className="font-extrabold text-base text-[#0F172A]">Invite staff</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             className="text-slate-400 hover:text-slate-600 p-1 rounded"
           >
             <X className="w-5 h-5" />

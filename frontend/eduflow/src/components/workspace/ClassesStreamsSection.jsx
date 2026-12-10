@@ -124,20 +124,17 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <Layers className="w-5 h-5 text-[#3B82F6]" />
             Classes & Academic Streams
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Ghana Education Service (GES) stage levels, cohorts, and streamed class groups (e.g. Basic 4A, 4B).
-          </p>
         </div>
 
         {canEdit && (
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button
               onClick={() => {
                 if (levels.length > 0) setSelectedLevelId(levels[0].id)
@@ -168,14 +165,14 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
       {loading && levels.length === 0 ? (
         <div className="p-8 text-center text-slate-500 text-xs">Loading classes & streams...</div>
       ) : (
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {levels.map((level) => (
               <div
                 key={level.id}
                 className="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs hover:border-slate-300 transition-colors space-y-3"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-bold text-[#0F172A]">{level.name}</h3>
                     <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
@@ -254,8 +251,8 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
 
       {/* Add Stream Modal */}
       {createStreamOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Add Stream Group</h3>
             <form onSubmit={handleCreateStream} className="space-y-4">
               <div>
@@ -288,7 +285,7 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateStreamOpen(false)}
@@ -310,8 +307,8 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
 
       {/* Add Class Level Modal */}
       {createLevelOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Add Custom Class Level</h3>
             <form onSubmit={handleCreateLevel} className="space-y-4">
               <div>
@@ -351,7 +348,7 @@ export function ClassesStreamsSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateLevelOpen(false)}

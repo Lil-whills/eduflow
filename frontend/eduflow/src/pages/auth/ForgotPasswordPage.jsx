@@ -61,17 +61,17 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-slate-100">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
-        <div className="flex justify-between items-center mb-6">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold text-[#0F172A]">Account Recovery</h2>
+            <h1 className="text-xl font-bold text-navy sm:text-2xl">Reset password</h1>
             <p className="text-xs text-slate-500 mt-1">
               {step === 1
-                ? 'Enter your registered email to receive a password reset token.'
-                : 'Set your new secure password.'}
+                ? 'Enter your account email to receive a reset token.'
+                : 'Enter your reset token and choose a new password.'}
             </p>
           </div>
-          <Link to="/" className="text-slate-400 hover:text-slate-600">
+          <Link to="/" aria-label="Back to home" className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700">
             <X className="w-5 h-5" />
           </Link>
         </div>
@@ -89,20 +89,21 @@ export function ForgotPasswordPage() {
         {step === 1 ? (
           <form onSubmit={handleRequest} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <label htmlFor="reset-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
               <input
+                id="reset-email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="proprietor@school.edu.gh"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2"
+              className="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center space-x-2"
             >
               {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Send Recovery Token</span>}
             </button>
@@ -110,8 +111,9 @@ export function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleConfirm} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Reset Token</label>
+              <label htmlFor="reset-token" className="block text-xs font-semibold text-slate-700 mb-1">Reset Token</label>
               <input
+                id="reset-token"
                 type="text"
                 required
                 value={token}
@@ -121,25 +123,27 @@ export function ForgotPasswordPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">New Password</label>
+              <label htmlFor="reset-new-password" className="block text-xs font-semibold text-slate-700 mb-1">New Password</label>
               <input
+                id="reset-new-password"
                 type="password"
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Min 8 characters"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm New Password</label>
+              <label htmlFor="reset-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1">Confirm New Password</label>
               <input
+                id="reset-confirm-password"
                 type="password"
                 required
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
               />
             </div>
             <button

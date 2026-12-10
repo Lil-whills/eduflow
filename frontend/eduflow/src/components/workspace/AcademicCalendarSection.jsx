@@ -204,16 +204,13 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <Calendar className="w-5 h-5 text-[#3B82F6]" />
             Academic Calendar & Term Schedules
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Ghana Education Service (GES) & custom private school calendar management. You can customize dates, terms, and year transitions.
-          </p>
         </div>
 
         {canEdit && (
@@ -239,7 +236,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
       {loading && years.length === 0 ? (
         <div className="p-8 text-center text-slate-500 text-xs">Loading academic calendar...</div>
       ) : (
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6">
           {years.length === 0 ? (
             <div className="text-center py-8 text-slate-400 text-xs">No academic years configured yet.</div>
           ) : (
@@ -268,7 +265,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                         <Calendar className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
                           <h3 className="text-sm font-bold text-[#0F172A]">{year.name}</h3>
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -357,9 +354,9 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                           key={term.id}
                           className="p-3 bg-white rounded-lg border border-slate-200 shadow-2xs space-y-2 hover:border-slate-300 transition-colors"
                         >
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-bold text-[#0F172A]">{term.name}</span>
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
                               <span
                                 className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                                   term.status === 'ACTIVE'
@@ -411,8 +408,8 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
 
       {/* New Academic Year Modal */}
       {createYearOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Create Academic Year</h3>
             <form onSubmit={handleCreateYear} className="space-y-4">
               <div>
@@ -426,7 +423,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                   required
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
                   <input
@@ -448,7 +445,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                   />
                 </div>
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateYearOpen(false)}
@@ -470,8 +467,8 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
 
       {/* Edit Academic Year Modal */}
       {editYearOpen && selectedYear && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Edit Academic Year</h3>
             <form onSubmit={handleEditYear} className="space-y-4">
               <div>
@@ -485,7 +482,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                   required
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
                   <input
@@ -507,7 +504,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                   />
                 </div>
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditYearOpen(false)}
@@ -529,11 +526,11 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
 
       {/* Add Term Modal */}
       {createTermOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Add Term to {selectedYear?.name}</h3>
             <form onSubmit={handleCreateTerm} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Term Name</label>
                   <input
@@ -559,7 +556,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
                   <input
@@ -582,7 +579,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateTermOpen(false)}
@@ -604,11 +601,11 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
 
       {/* Edit Term Modal */}
       {editTermOpen && selectedTerm && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Edit Term Details</h3>
             <form onSubmit={handleEditTerm} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Term Name</label>
                   <input
@@ -633,7 +630,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
                   <input
@@ -656,7 +653,7 @@ export function AcademicCalendarSection({ schoolId, activeRole, canEdit }) {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditTermOpen(false)}

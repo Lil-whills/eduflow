@@ -19,7 +19,7 @@ export function App() {
       <AuthProvider>
         <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col selection:bg-blue-100 selection:text-blue-900">
           <Navbar />
-          <main className="flex-1 flex flex-col">
+          <main className="flex min-w-0 flex-1 flex-col">
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />

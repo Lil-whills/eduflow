@@ -13,12 +13,9 @@ export function ReviewQueueTable({ requests, onApprove, onReject, loading, onRef
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-      <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-        <div>
-          <h3 className="font-extrabold text-base text-[#0F172A]">Platform Review Queue</h3>
-          <p className="text-xs text-slate-500">Inspect verified prospective school applications.</p>
-        </div>
+    <div className="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <h3 className="font-extrabold text-base text-[#0F172A]">School applications</h3>
         <button
           onClick={onRefresh}
           className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50 flex items-center gap-1.5"
@@ -35,8 +32,8 @@ export function ReviewQueueTable({ requests, onApprove, onReject, loading, onRef
         </div>
       )}
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="School application review queue">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 uppercase text-slate-500 font-bold bg-slate-50/50">
               <th className="py-3 px-4">School</th>

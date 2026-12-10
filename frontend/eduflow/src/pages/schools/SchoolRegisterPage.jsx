@@ -102,16 +102,13 @@ export function SchoolRegisterPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex-1 flex items-center justify-center p-6 bg-slate-50">
-        <div className="max-w-md w-full bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center space-y-4">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-slate-50">
+        <div className="max-w-md w-full bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm text-center space-y-4">
           <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#3B82F6] flex items-center justify-center mx-auto">
             <Building2 className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-[#0F172A]">Authentication Required</h2>
-          <p className="text-xs text-slate-600">
-            You must be signed in with your proprietor account to submit a school registration request and track your workspace.
-          </p>
-          <div className="pt-2 flex justify-center gap-3">
+          <h2 className="text-xl font-bold text-[#0F172A]">Sign in to register a school</h2>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
             <button
               onClick={() => openAuthModal('login')}
               className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold"
@@ -120,7 +117,7 @@ export function SchoolRegisterPage() {
             </button>
             <button
               onClick={() => openAuthModal('signup')}
-              className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-bold"
+              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
             >
               Create Account
             </button>
@@ -131,19 +128,14 @@ export function SchoolRegisterPage() {
   }
 
   return (
-    <div className="flex-1 max-w-5xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#0F172A]">School Workspace Registration</h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Apply to establish a dedicated, isolated Eduflow cloud campus for your school.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-5xl flex-1 space-y-5 p-3 sm:space-y-7 sm:p-6 lg:p-8">
+      <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">School registration</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-2">
         {/* Left: Application Form & Verification */}
-        <div className="space-y-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h3 className="font-extrabold text-sm text-[#0F172A] pb-2 border-b border-slate-100 flex items-center gap-2">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
+          <div className="bg-white min-w-0 p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <h3 className="font-bold text-base text-navy pb-2 border-b border-slate-100 flex items-center gap-2">
               <Building2 className="w-4 h-4 text-[#3B82F6]" />
               <span>New School Application</span>
             </h3>
@@ -153,38 +145,40 @@ export function SchoolRegisterPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Official School Name</label>
+                <label htmlFor="school-name" className="block text-xs font-semibold text-slate-700 mb-1">Official School Name</label>
                 <input
+                  id="school-name"
                   type="text"
                   required
                   value={schoolName}
                   onChange={(e) => setSchoolName(e.target.value)}
                   placeholder="e.g. Morning Star International School"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Official Contact Phone</label>
+                <label htmlFor="school-phone" className="block text-xs font-semibold text-slate-700 mb-1">Official Contact Phone</label>
                 <input
+                  id="school-phone"
                   type="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="024 123 4567"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#3B82F6]"
                 />
               </div>
 
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                <span className="font-bold">Applicant Identity:</span>
-                <p className="font-mono mt-0.5">{currentUser?.email}</p>
+                <span className="font-bold">Applicant email</span>
+                <p className="mt-0.5 wrap-anywhere">{currentUser?.email}</p>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-sm shadow-xs flex items-center justify-center space-x-2"
+                className="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xs flex items-center justify-center space-x-2"
               >
                 {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>Submit Application</span>}
               </button>
@@ -192,8 +186,8 @@ export function SchoolRegisterPage() {
           </div>
 
           {/* Email Verification Box */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-            <h3 className="font-extrabold text-sm text-[#0F172A] pb-2 border-b border-slate-100 flex items-center gap-2">
+          <div className="bg-white min-w-0 p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <h3 className="font-bold text-base text-navy pb-2 border-b border-slate-100 flex items-center gap-2">
               <Mail className="w-4 h-4 text-[#3B82F6]" />
               <span>Verify Application Contact</span>
             </h3>
@@ -215,8 +209,9 @@ export function SchoolRegisterPage() {
 
             <form onSubmit={handleVerify} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Verification Token</label>
+                <label htmlFor="school-token" className="block text-xs font-semibold text-slate-700 mb-1">Verification Token</label>
                 <input
+                  id="school-token"
                   type="text"
                   required
                   value={verifyToken}
@@ -237,12 +232,12 @@ export function SchoolRegisterPage() {
         </div>
 
         {/* Right: Submitted Requests Live Status */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-            <h3 className="font-extrabold text-sm text-[#0F172A]">Your School Applications</h3>
+        <div className="bg-white min-w-0 p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h3 className="font-bold text-base text-navy">Your School Applications</h3>
             <button
               onClick={loadRequests}
-              className="text-xs text-[#3B82F6] hover:underline flex items-center gap-1"
+              className="text-xs text-blue-700 hover:underline flex items-center gap-1"
             >
               <RefreshCw className={`w-3 h-3 ${loadingRequests ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -251,15 +246,15 @@ export function SchoolRegisterPage() {
 
           <div className="space-y-3">
             {myRequests.length === 0 ? (
-              <p className="text-xs text-slate-400 py-6 text-center">
+              <p className="text-xs text-slate-600 py-6 text-center">
                 You haven't submitted any school registration requests yet.
               </p>
             ) : (
               myRequests.map((req) => (
                 <div key={req.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                  <div className="flex justify-between items-start">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h4 className="font-bold text-sm text-slate-900">{req.school_name}</h4>
+                      <h4 className="font-bold text-sm wrap-anywhere text-slate-900">{req.school_name}</h4>
                       <p className="text-[11px] text-slate-500">{req.contact_phone}</p>
                     </div>
                     <span
@@ -278,7 +273,7 @@ export function SchoolRegisterPage() {
                   </div>
 
                   {req.school && (
-                    <div className="pt-2 border-t border-slate-200/60 flex justify-between items-center">
+                    <div className="pt-2 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Workspace Ready ({req.school.workspace_status})</span>

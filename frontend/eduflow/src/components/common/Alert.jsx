@@ -34,14 +34,15 @@ export function Alert({ type = 'error', message, onClose }) {
 
   return (
     <div className={`p-3 rounded-lg border text-xs flex items-start justify-between gap-2 ${styles}`}>
-      <div className="flex items-start gap-2">
+      <div className="flex min-w-0 items-start gap-2">
         <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${iconColor}`} />
-        <div className="whitespace-pre-line leading-relaxed">{message}</div>
+        <div className="min-w-0 wrap-anywhere whitespace-pre-line leading-relaxed">{message}</div>
       </div>
       {onClose && (
         <button
           type="button"
           onClick={onClose}
+          aria-label="Dismiss message"
           className="text-slate-400 hover:text-slate-600 p-0.5 rounded shrink-0"
         >
           <X className="w-3.5 h-3.5" />

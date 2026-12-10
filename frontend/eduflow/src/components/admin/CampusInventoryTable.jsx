@@ -2,14 +2,13 @@ import React from 'react'
 
 export function CampusInventoryTable({ schools, onSuspend, onReactivate }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm sm:p-6 space-y-4">
       <div>
-        <h3 className="font-extrabold text-base text-[#0F172A]">Registered Campus Workspaces</h3>
-        <p className="text-xs text-slate-500">Global tenant registry and workspace health status.</p>
+        <h3 className="font-extrabold text-base text-[#0F172A]">Campus workspaces</h3>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Campus workspaces">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 uppercase text-slate-500 font-bold bg-slate-50/50">
               <th className="py-3 px-4">School Name</th>

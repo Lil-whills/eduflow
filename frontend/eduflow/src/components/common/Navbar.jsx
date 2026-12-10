@@ -21,31 +21,27 @@ export function Navbar() {
   const isActive = (path) => location.pathname === path
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0F172A] text-white border-b border-slate-800 shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-[#0F172A] text-white border-b border-slate-800 shadow-sm">
+      <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 px-3 sm:px-6 lg:px-8 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-x-6">
         {/* Logo & Brand */}
-        <Link to="/" className="flex items-center space-x-3 text-left focus:outline-none group">
-          <div className="w-9 h-9 rounded-xl bg-[#3B82F6] flex items-center justify-center font-extrabold text-lg text-white shadow-sm transition-transform group-hover:scale-105">
+        <Link to="/" className="group col-start-1 row-start-1 flex min-h-14 items-center gap-2 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-blue-300 sm:gap-3">
+          <div aria-hidden="true" className="size-8 shrink-0 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-lg text-white shadow-sm transition-transform group-hover:scale-105">
             E
           </div>
-          <div>
-            <span className="font-extrabold text-xl tracking-tight text-white flex items-center gap-1.5">
-              Eduflow <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400">Ghana</span>
-            </span>
-            <p className="text-[10px] text-slate-400">Basic School Management SaaS</p>
-          </div>
+          <span className="text-base font-extrabold tracking-tight text-white sm:text-lg">Eduflow</span>
         </Link>
 
         {/* Center Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+        <nav aria-label="Main navigation" className="col-span-full row-start-2 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-800 py-2 text-xs font-medium text-slate-300 sm:gap-x-5 sm:text-sm xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:justify-center xl:border-t-0">
           <Link
             to="/"
-            className={`hover:text-white transition-colors ${isActive('/') ? 'text-[#3B82F6] font-bold' : ''}`}
+            aria-current={isActive('/') ? 'page' : undefined}
+            className={`hover:text-white transition-colors ${isActive('/') ? 'text-blue-300 font-bold' : ''}`}
           >
             Overview
           </Link>
           <a href="/#features" className="hover:text-white transition-colors">
-            Platform Modules
+            Modules
           </a>
           <a href="/#curriculum" className="hover:text-white transition-colors">
             GES Curriculum
@@ -55,14 +51,16 @@ export function Navbar() {
             <>
               <Link
                 to="/school-register"
-                className={`hover:text-white transition-colors ${isActive('/school-register') ? 'text-[#3B82F6] font-bold' : ''}`}
+                aria-current={isActive('/school-register') ? 'page' : undefined}
+                className={`hover:text-white transition-colors ${isActive('/school-register') ? 'text-blue-300 font-bold' : ''}`}
               >
                 My Schools
               </Link>
               {currentUser.memberships?.school_id && (
                 <Link
                   to="/workspace"
-                  className={`hover:text-white transition-colors ${isActive('/workspace') ? 'text-[#3B82F6] font-bold' : ''}`}
+                  aria-current={isActive('/workspace') ? 'page' : undefined}
+                  className={`hover:text-white transition-colors ${isActive('/workspace') ? 'text-blue-300 font-bold' : ''}`}
                 >
                   Campus Workspace
                 </Link>
@@ -75,44 +73,44 @@ export function Navbar() {
               to="/admin/dashboard"
               className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1"
             >
-              <Compass className="w-4 h-4" />
-              <span>Operator Console (/admin)</span>
+              <Compass className="size-4 shrink-0" />
+              <span>Operator Console</span>
             </Link>
           )}
         </nav>
 
         {/* Right Action / Auth Controls */}
-        <div className="flex items-center space-x-3">
+        <div className="col-start-2 row-start-1 flex min-w-0 justify-end xl:col-start-3">
           {currentUser ? (
-            <div className="flex items-center space-x-3">
-              <div className="hidden sm:block text-right">
-                <p className="text-xs font-semibold text-slate-200">{currentUser.email}</p>
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="hidden min-w-0 max-w-44 text-right sm:block">
+                <p className="truncate text-xs font-semibold text-slate-200" title={currentUser.email}>{currentUser.email}</p>
                 <p className="text-[10px] text-blue-400">
                   {activeRole || (currentUser.is_platform_operator ? 'Platform Operator' : 'Proprietor')}
                 </p>
               </div>
               <button
                 onClick={handleSignOut}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors"
+                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 sm:px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
               </button>
             </div>
           ) : (
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
               <button
                 onClick={() => openAuthModal('login')}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-white transition-colors"
+                className="min-h-9 whitespace-nowrap px-2 py-1.5 sm:px-3.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-white transition-colors"
               >
                 Sign In
               </button>
               <button
                 onClick={() => openAuthModal('signup')}
-                className="px-4 py-2 rounded-lg bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-bold shadow-sm transition-all flex items-center space-x-1"
+                className="flex min-h-9 items-center gap-1 whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-2 text-xs font-bold text-white hover:bg-blue-700 sm:px-4"
               >
                 <span>Register School</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="hidden size-3.5 shrink-0 sm:block" />
               </button>
             </div>
           )}

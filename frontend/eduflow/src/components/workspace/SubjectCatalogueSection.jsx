@@ -171,20 +171,17 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="bg-white min-w-0 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-6">
         <div>
           <h2 className="text-lg font-black text-[#0F172A] flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#3B82F6]" />
             Subject Catalogue & Curriculum Delivery
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Ghana National Curriculum standards, core & elective subjects, and grade-level allocations.
-          </p>
         </div>
 
         {canEdit && (
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <button
               onClick={() => setMapSubjectOpen(true)}
               className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
@@ -215,7 +212,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
       {loading && subjects.length === 0 ? (
         <div className="p-8 text-center text-slate-500 text-xs">Loading subjects...</div>
       ) : (
-        <div className="p-6 space-y-8">
+        <div className="p-4 sm:p-6 space-y-8">
           {/* Section 1: Subject Catalogue */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
@@ -227,7 +224,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                   key={subj.id}
                   className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300 transition-all shadow-2xs space-y-2"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span className="text-xs font-bold text-[#0F172A] block">{subj.name}</span>
                       <span className="text-[11px] text-slate-400 font-mono">Code: {subj.code || 'N/A'}</span>
@@ -274,7 +271,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
 
           {/* Section 2: Class-Subject Mappings */}
           <div className="pt-6 border-t border-slate-100 space-y-4">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Grade-Level Subject Allocations
@@ -284,7 +281,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <span className="text-xs text-slate-500 font-medium">Filter by Grade:</span>
                 <select
                   value={selectedLevelFilter}
@@ -301,8 +298,8 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs">
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Subject mappings">
+              <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                   <tr>
                     <th className="p-3">Class Level</th>
@@ -366,8 +363,8 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
 
       {/* Add Subject Modal */}
       {createSubjectOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Add Subject to Catalogue</h3>
             <form onSubmit={handleCreateSubject} className="space-y-4">
               <div>
@@ -382,7 +379,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Code</label>
                   <input
@@ -416,7 +413,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateSubjectOpen(false)}
@@ -438,8 +435,8 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
 
       {/* Edit Subject Modal */}
       {editSubjectOpen && selectedSubject && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Edit Subject</h3>
             <form onSubmit={handleEditSubject} className="space-y-4">
               <div>
@@ -453,7 +450,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Code</label>
                   <input
@@ -486,7 +483,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditSubjectOpen(false)}
@@ -508,8 +505,8 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
 
       {/* Map Subject Modal */}
       {mapSubjectOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div className="dialog-overlay bg-slate-900/40">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-[#0F172A]">Map Subject to Class Level</h3>
             <form onSubmit={handleMapSubject} className="space-y-4">
               <div>
@@ -558,7 +555,7 @@ export function SubjectCatalogueSection({ schoolId, activeRole, canEdit }) {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setMapSubjectOpen(false)}

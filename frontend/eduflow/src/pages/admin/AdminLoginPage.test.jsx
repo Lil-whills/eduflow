@@ -19,10 +19,9 @@ describe('AdminLoginPage', () => {
       </BrowserRouter>
     )
 
-    expect(screen.getByText(/Platform Administrator Portal/i)).toBeInTheDocument()
-    expect(screen.getByText(/Route: \/admin/i)).toBeInTheDocument()
+    expect(screen.getByText(/Platform operator sign-in/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText('operator@eduflow.org')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Authenticate Operator/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Sign In$/i })).toBeInTheDocument()
     expect(screen.getByText(/← Back to Eduflow Public Website/i)).toBeInTheDocument()
   })
 
@@ -49,7 +48,7 @@ describe('AdminLoginPage', () => {
       target: { value: 'WrongPass' }
     })
 
-    fireEvent.click(screen.getByRole('button', { name: /Authenticate Operator/i }))
+    fireEvent.click(screen.getByRole('button', { name: /^Sign In$/i }))
 
     expect(await screen.findByText(/Invalid administrative credentials/i)).toBeInTheDocument()
   })

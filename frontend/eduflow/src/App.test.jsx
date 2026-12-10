@@ -14,10 +14,9 @@ describe('Eduflow App UI', () => {
     render(<App />)
 
     expect(screen.getAllByText(/Eduflow/i).length).toBeGreaterThan(0)
-    expect(screen.getByText(/The Operating System for Modern/i)).toBeInTheDocument()
-    expect(screen.getByText(/Basic Schools in Ghana/i)).toBeInTheDocument()
-    expect(screen.getByText(/GES Aligned Assessment/i)).toBeInTheDocument()
-    expect(screen.getByText(/Platform Operator Portal/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /School management for Ghanaian basic schools/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Academic setup/i })).toBeInTheDocument()
+    expect(screen.getByText(/Operator Portal/i)).toBeInTheDocument()
   })
 
   it('allows opening public authentication modal with Sign In and New Account tabs', () => {
@@ -46,19 +45,18 @@ describe('Eduflow App UI', () => {
 
     render(<App />)
 
-    const operatorPortalLink = screen.getByRole('link', { name: /Platform Operator Portal/i })
+    const operatorPortalLink = screen.getByRole('link', { name: /Operator Portal/i })
     fireEvent.click(operatorPortalLink)
 
-    expect(screen.getByText(/Platform Administrator Portal/i)).toBeInTheDocument()
-    expect(screen.getByText(/Authenticate Operator/i)).toBeInTheDocument()
-    expect(screen.getByText(/Route: \/admin/i)).toBeInTheDocument()
+    expect(screen.getByText(/Platform operator sign-in/i)).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveTextContent('Sign In')
     expect(window.location.pathname).toBe('/admin')
 
     // Click Back to Public Website
-    const backLink = screen.getByRole('link', { name: /Back to Eduflow Public Website/i })
+    const backLink = screen.getByRole('link', { name: /Back to Eduflow/i })
     fireEvent.click(backLink)
     expect(window.location.pathname).toBe('/')
-    expect(screen.getByText(/The Operating System for Modern/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /School management for Ghanaian basic schools/i })).toBeInTheDocument()
   })
 
   it('renders Platform Operator Portal directly when visiting /admin URL', () => {
@@ -67,9 +65,8 @@ describe('Eduflow App UI', () => {
 
     render(<App />)
 
-    expect(screen.getByText(/Platform Administrator Portal/i)).toBeInTheDocument()
-    expect(screen.getByText(/Route: \/admin/i)).toBeInTheDocument()
+    expect(screen.getByText(/Platform operator sign-in/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText('operator@eduflow.org')).toBeInTheDocument()
-    expect(screen.queryByText(/The Operating System for Modern/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /School management for Ghanaian basic schools/i })).not.toBeInTheDocument()
   })
 })

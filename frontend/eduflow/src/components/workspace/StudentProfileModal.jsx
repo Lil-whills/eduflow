@@ -63,16 +63,16 @@ export function StudentProfileModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8">
-        <div className="flex items-start justify-between pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#3B82F6] flex items-center justify-center font-bold text-lg">
+    <div className="dialog-overlay bg-slate-900/50">
+      <div className="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl space-y-5 wrap-anywhere" role="dialog" aria-labelledby="student-profile-title">
+        <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="size-10 shrink-0 rounded-xl bg-blue-50 sm:size-12 text-[#3B82F6] flex items-center justify-center font-bold text-lg">
               {student ? student.first_name[0] : 'S'}
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-black text-[#0F172A]">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <h2 id="student-profile-title" className="text-lg font-bold wrap-anywhere text-navy">
                   {student?.full_name || 'Student Profile'}
                 </h2>
                 <span
@@ -85,7 +85,7 @@ export function StudentProfileModal({
                   {student?.status}
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5 font-mono">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-600">
                 <span>Admission No: <strong className="text-blue-700">{student?.admission_number}</strong></span>
                 {student?.index_number && <span>Index: <strong>{student.index_number}</strong></span>}
               </div>
@@ -93,7 +93,8 @@ export function StudentProfileModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            aria-label="Close"
+            className="shrink-0 p-1 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -138,7 +139,7 @@ export function StudentProfileModal({
                     key={c.id}
                     className="p-3 rounded-xl border border-slate-200 bg-white space-y-2 relative"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-bold text-slate-900 text-xs">{c.name}</span>
                       {c.is_primary && (
                         <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-800">
@@ -148,14 +149,14 @@ export function StudentProfileModal({
                     </div>
                     <div className="text-[11px] text-slate-600 space-y-1">
                       <p className="font-medium text-slate-500">Relationship: <span className="text-slate-800 font-bold">{c.relationship}</span></p>
-                      <p className="flex items-center gap-1.5 font-mono">
+                      <p className="flex flex-wrap items-center gap-1.5 font-mono">
                         <Phone className="w-3 h-3 text-slate-400" />
                         <span>{c.phone_primary}</span>
                         {c.phone_secondary && <span className="text-slate-400">/ {c.phone_secondary}</span>}
                       </p>
                       {c.email && (
                         <p className="flex items-center gap-1.5">
-                          <Mail className="w-3 h-3 text-slate-400" />
+                          <Mail className="size-3 shrink-0 text-slate-400" />
                           <span>{c.email}</span>
                         </p>
                       )}
@@ -167,15 +168,15 @@ export function StudentProfileModal({
 
             {/* Historical Class Placement & Enrollments */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                   <History className="w-3.5 h-3.5" />
                   <span>Enrollment History & Placement</span>
                 </h3>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
-                <table className="w-full text-left text-xs">
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Enrollment history">
+                <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                     <tr>
                       <th className="p-3">Academic Year</th>
@@ -242,15 +243,12 @@ export function StudentProfileModal({
 
         {/* Withdraw Reason Modal */}
         {withdrawModalOpen && (
-          <div className="fixed inset-0 z-60 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-              <h4 className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 text-rose-600">
+          <div className="dialog-overlay z-70 bg-slate-900/40">
+            <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4" role="dialog" aria-labelledby="student-withdraw-title">
+              <h4 id="student-withdraw-title" className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5 text-rose-600">
                 <LogOut className="w-4 h-4" />
                 <span>Withdraw Student Enrollment</span>
               </h4>
-              <p className="text-xs text-slate-500">
-                Per data-integrity rules, withdrawal preserves historical academic placements. Please record the official reason.
-              </p>
               <form onSubmit={handleWithdraw} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Reason for Withdrawal *</label>
@@ -263,7 +261,7 @@ export function StudentProfileModal({
                     className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
-                <div className="flex justify-end gap-2">
+                <div className="flex flex-wrap justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setWithdrawModalOpen(false)}

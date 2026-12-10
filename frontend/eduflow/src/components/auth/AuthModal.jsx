@@ -17,25 +17,21 @@ export function AuthModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="dialog-overlay bg-slate-950/60 backdrop-blur-xs">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl" role="dialog" aria-labelledby="auth-dialog-title">
         {/* Header / Tabs */}
-        <div className="p-6 pb-0">
-          <div className="flex justify-between items-center mb-6">
+        <div className="p-4 pb-0 sm:p-6 sm:pb-0">
+          <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold text-[#0F172A]">
+              <h2 id="auth-dialog-title" className="text-xl font-extrabold text-[#0F172A]">
                 {authModalTab === 'login' ? 'Sign In to Eduflow' : 'Create Proprietor Account'}
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
-                {authModalTab === 'login'
-                  ? 'Enter your credentials to access your school workspace.'
-                  : 'Create your account to register and manage your schools.'}
-              </p>
             </div>
             <button
               type="button"
               onClick={closeAuthModal}
-              className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+              aria-label="Close"
+              className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
             >
               <X className="w-5 h-5" />
             </button>
@@ -69,7 +65,7 @@ export function AuthModal() {
         </div>
 
         {/* Content */}
-        <div className="p-6 pt-4">
+        <div className="p-4 sm:p-6 sm:pt-4">
           {authModalTab === 'login' ? (
             <LoginForm
               onSuccess={closeAuthModal}
